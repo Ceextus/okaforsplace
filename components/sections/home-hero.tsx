@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight, MessageCircle, Smartphone } from "lucide-react"
 
 import { HeroMotion } from "@/components/sections/hero-motion"
-import { externalLinkProps, waLink } from "@/lib/site"
+import { OFFER, externalLinkProps, waLink } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const PILLARS = [
@@ -96,16 +96,38 @@ export function HomeHero() {
             data-hero-content
             className="flex flex-col justify-end pb-[max(2rem,env(safe-area-inset-bottom))] lg:col-span-3 lg:pr-12 lg:pb-12"
           >
-            <p
-              style={{ "--d": "0.2s" } as React.CSSProperties}
-              className="rise-in inline-flex w-fit items-center gap-2.5 rounded-full border border-cream/15 bg-navy/75 py-2 pr-4 pl-3 text-sm font-medium text-cream/90"
-            >
-              <span className="relative flex size-2.5" aria-hidden="true">
-                <span className="absolute inset-0 animate-ping rounded-full bg-gold/70 motion-reduce:hidden" />
-                <span className="relative size-2.5 rounded-full bg-gold" />
-              </span>
-              Launching soon in Abuja, FCT
-            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p
+                style={{ "--d": "0.2s" } as React.CSSProperties}
+                className="rise-in inline-flex w-fit items-center gap-2.5 rounded-full border border-cream/15 bg-navy/75 py-2 pr-4 pl-3 text-sm font-medium text-cream/90"
+              >
+                <span className="relative flex size-2.5" aria-hidden="true">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-gold/70 motion-reduce:hidden" />
+                  <span className="relative size-2.5 rounded-full bg-gold" />
+                </span>
+                Launching soon in Abuja, FCT
+              </p>
+              {OFFER.active && (
+                // Offer pill (client request): opens WhatsApp with a ready purchase message.
+                <a
+                  href={waLink("offer")}
+                  {...externalLinkProps}
+                  style={{ "--d": "0.3s" } as React.CSSProperties}
+                  className="rise-in group inline-flex w-fit items-center gap-2 rounded-full bg-gold py-1.5 pr-3.5 pl-1.5 text-sm font-semibold text-navy shadow-[0_10px_30px_-12px_rgb(243_201_111/0.7)] transition-[background-color,box-shadow] duration-200 hover:bg-[#f7d78f] hover:shadow-[0_14px_34px_-10px_rgb(243_201_111/0.8)]"
+                >
+                  <span className="rounded-full bg-navy px-2 py-0.5 text-[0.6875rem] font-bold tracking-[0.12em] text-gold uppercase">
+                    New
+                  </span>
+                  {OFFER.name}: {OFFER.term} for {OFFER.price}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    strokeWidth={2}
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                  <span className="sr-only"> (buy on WhatsApp)</span>
+                </a>
+              )}
+            </div>
 
             <h1
               id="hero-title"

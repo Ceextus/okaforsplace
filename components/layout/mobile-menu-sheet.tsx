@@ -7,7 +7,7 @@ import { ArrowRight, MessageCircle, X } from "lucide-react"
 import { Logo } from "@/components/brand/logo"
 import { buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
-import { NAV_LINKS, SITE, externalLinkProps, isActivePath, waLink } from "@/lib/site"
+import { OFFER, NAV_LINKS, SITE, externalLinkProps, isActivePath, waLink } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const MENU_LINKS = [...NAV_LINKS, { href: "/register", label: "Pre-register" }] as const
@@ -78,6 +78,26 @@ export default function MobileMenuSheet({
               })}
             </ul>
           </nav>
+
+          {OFFER.active && (
+            <a
+              href={waLink("offer")}
+              {...externalLinkProps}
+              onClick={close}
+              className="mt-7 flex items-center justify-between gap-4 rounded-[20px] bg-gold p-4 text-navy"
+            >
+              <span>
+                <span className="eyebrow block text-navy/70">New offer</span>
+                <span className="mt-1 block font-heading text-xl leading-tight font-semibold">
+                  {OFFER.name}: {OFFER.term} for {OFFER.price}
+                </span>
+              </span>
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-navy text-gold">
+                <ArrowRight aria-hidden="true" strokeWidth={1.75} className="size-5" />
+              </span>
+              <span className="sr-only"> (buy on WhatsApp)</span>
+            </a>
+          )}
 
           <div className="mt-7">
             <p className="eyebrow text-gold">WhatsApp</p>

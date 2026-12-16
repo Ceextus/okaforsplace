@@ -7,7 +7,7 @@ import { MessageCircle } from "lucide-react"
 import { Logo } from "@/components/brand/logo"
 import { ButtonArrow, buttonVariants } from "@/components/ui/button"
 import { MobileMenu } from "@/components/layout/mobile-menu"
-import { NAV_LINKS, externalLinkProps, isActivePath, waLink } from "@/lib/site"
+import { OFFER, NAV_LINKS, externalLinkProps, isActivePath, waLink } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 /**
@@ -55,6 +55,21 @@ export function SiteHeader() {
                   </li>
                 )
               })}
+              {OFFER.active && (
+                <li data-nav-item className="nav-item" style={{ "--d": "0.65s" } as React.CSSProperties}>
+                  <a
+                    href={waLink("offer")}
+                    {...externalLinkProps}
+                    className="group inline-flex h-11 items-center gap-2 px-4 text-[0.9375rem] font-medium text-navy/70 transition-colors duration-150 hover:text-navy"
+                  >
+                    {OFFER.name}
+                    <span className="rounded-full bg-gold px-2 py-0.5 text-xs font-bold text-navy transition-transform duration-200 group-hover:-translate-y-0.5">
+                      {OFFER.price}
+                    </span>
+                    <span className="sr-only"> for {OFFER.term} (buy on WhatsApp)</span>
+                  </a>
+                </li>
+              )}
             </ul>
           </nav>
 
